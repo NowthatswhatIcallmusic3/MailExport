@@ -47,7 +47,7 @@ python tests/verify_zip.py
 python test_server.py
 ```
 
-The Node suite creates synthetic ZIPs in tests/. For the visual candidate, run `node tests/browser-staged.test.cjs` from the repository root to exercise exact static assets and response headers with synthetic intercepted Microsoft requests. Verify the browser archive using `python tests/verify_zip.py tests/browser-sample.zip`. Do not commit generated ZIPs. A separate optional browser test uses Playwright (1.66.0 used in the predecessor device acceptance); install it and its Chromium browser in a trusted desktop environment and run `node tests/browser.test.cjs`. The test explicitly enables Chromium sandbox; do not bypass it. `python serve_task8.py` runs a synthetic-only browser harness at localhost:8766 with connect-src none. Stop the other server first.
+The Node suite creates synthetic ZIPs in tests/. For visual regression, run `node tests/browser-staged.test.cjs` from the repository root to exercise exact static assets and response headers with synthetic intercepted Microsoft requests. Verify the browser archive using `python tests/verify_zip.py tests/browser-sample.zip`. Do not commit generated ZIPs. A separate optional browser test uses Playwright (1.66.0 used in the predecessor device acceptance); install it and its Chromium browser in a trusted desktop environment and run `node tests/browser.test.cjs`. The test explicitly enables Chromium sandbox; do not bypass it. `python serve_task8.py` runs a synthetic-only browser harness at localhost:8766 with connect-src none. Stop the other server first.
 
 ## Limits and security
 

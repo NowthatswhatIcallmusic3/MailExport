@@ -1,9 +1,9 @@
 # Changelog
 
-## 0.1.7 RC1 — visual alignment candidate
+## 0.1.7 — visual alignment, December 2026
 
 - Reskin only; self-hosted font assets, local font CSP allowance, and version metadata (including the export manifest version).
-- Authentication, permissions, data handling, export code and privacy text unchanged. Not yet released.
+- Authentication, permissions, data handling, export code and privacy text unchanged.
 
 ## 0.1.6 — initial public release, December 2026
 
