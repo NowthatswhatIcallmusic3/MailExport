@@ -27,7 +27,7 @@ function disconnect(){if(busy)return;const wasMicrosoft=!!auth;api=null;auth=nul
 function connectLabel(){connection(auth?'Connected to Microsoft (read only).':'Sample data mode — no mailbox access.');}
 async function load(newApi){api=newApi;active=new AbortController();setBusy(true);try{available=await folders(api,active.signal);$('folder').replaceChildren(new Option('Choose a folder',''),...available.map((f,i)=>new Option(f.name+' ('+f.totalItemCount+' items)',String(i+1))));connectLabel();status('Select a folder to export.');}catch(e){api=null;auth=null;resetFolder();connection('Could not load folders.');status(e.name==='AbortError'?'Cancelled.':e.message);}finally{active=null;setBusy(false);}}
 $('redirect').textContent=redirectUri();
-$('app-version').textContent='v'+APP_VERSION+' · visual release candidate';
+$('app-version').textContent='v'+APP_VERSION;
 $('client').addEventListener('input',()=>{if($('client').getAttribute('aria-invalid')==='true')clientError();});
 $('signin').addEventListener('click',async()=>{if(busy||api)return;const clientId=$('client').value.trim();
  if(!validClientId(clientId)){clientError('Enter a valid application client ID (UUID).');$('client').focus();return;}
