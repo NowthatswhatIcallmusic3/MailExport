@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://login.microsoftonline.com https://graph.microsoft.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>MailExport — your email, your records</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><small>MATTHEW KOPPEN / INDEPENDENT PROJECT</small><h1>MailExport<span>.</span></h1><p>Take your correspondence with you.</p><span class="badge" id="app-version">v0.1.6 · initial release</span></header>
+<main>
+<section><h2>1. Connect your mailbox</h2>
+<p>Your emails are processed in this browser. No email is uploaded to an application server. Microsoft authorization grants read access to your whole mailbox; this tool only requests the folders and messages needed for export.</p>
+<label for="client">Microsoft application (client) ID</label><input id="client" type="text" placeholder="Application ID (UUID)" autocomplete="off" spellcheck="false" aria-invalid="false" aria-describedby="client-error redirect-help">
+<p id="client-error" role="alert" aria-atomic="true"></p>
+<small id="redirect-help">Use your own Microsoft Entra application registration (personal Microsoft accounts, delegated Mail.Read only; no client secret). Register this exact SPA redirect URI: <code id="redirect"></code></small>
+<div class="buttons"><button id="signin" aria-pressed="false">Sign in with Microsoft</button><button id="demo" class="secondary" aria-pressed="false">Try with sample data</button><button id="disconnect" class="secondary" disabled>Disconnect locally</button></div>
+<p id="connection" role="status">Not connected.</p><small>Disconnect before switching between sample data and Microsoft.</small></section>
+<section><h2>2. Choose what to export</h2>
+<label for="folder">Mailbox folder</label><select id="folder" disabled><option value="">Connect or try sample data</option></select>
+<p id="folder-info" class="muted">Individual messages, not just conversation summaries. Subfolders are not included; choose them separately.</p>
+<label class="check"><input type="checkbox" id="attachments" checked> Extract separate copies of attachments</label>
+<label class="check"><input type="checkbox" id="transcript" checked> Include printable text transcript (HTML / print to PDF)</label>
+<p class="muted">Always includes EML exports, a CSV index, manifest and SHA-256 checksums. Linked cloud files are not downloaded.</p>
+<div class="buttons"><button id="export" disabled>Build ZIP archive</button><button id="cancel" class="secondary" disabled>Cancel</button></div>
+<progress id="progress" value="0" max="1"></progress>
+<p id="status" role="status" aria-live="polite">Ready when you are.</p><div id="download"></div>
+</section>
+<section class="note"><h2>Privacy &amp; limitations</h2><ul><li>No application analytics, third-party scripts, database, or persistent access token storage. The hosting provider and Microsoft may process ordinary connection and authentication metadata.</li><li>Maximum 1,000 messages and 75 MiB of export files per run, including a 16 MiB printable transcript limit. Metadata and individual responses are also bounded; memory use may exceed file size.</li><li>Downloads can contain sensitive data or unsafe attachments. Store securely and never open untrusted attachments. Import CSV fields as text; do not enable formulas from untrusted data. CSV escaping is not a universal spreadsheet safety guarantee.</li><li>Microsoft generates MIME exports from stored messages; hashes verify the exported bytes, not sender authenticity or legal admissibility.</li><li>Initial public release: controlled synthetic-mailbox, hosting and security checks completed. This is a small independently developed utility, not a certified or forensic export service.</li></ul></section>
+</main><footer>Own your records. Keep your originals. <span>Built for a real-world problem.</span></footer>
+<script type="module" src="app.js"></script>
+</body></html>
