@@ -1,5 +1,5 @@
 const enc = new TextEncoder();
-export const APP_VERSION = '0.1.6';
+export const APP_VERSION = '0.1.7';
 export const MANIFEST_SCHEMA_VERSION = '1.0';
 export const LIMITS = Object.freeze({files:12000, bytes:75*1024*1024, messages:1000, response:25*1024*1024, pages:200, metadata:4*1024*1024, metadataPage:2*1024*1024, bodyResponse:8*1024*1024, transcript:16*1024*1024});
 export const GRAPH = 'https://graph.microsoft.com/v1.0/';

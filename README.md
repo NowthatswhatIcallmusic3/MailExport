@@ -35,7 +35,7 @@ Open exactly http://localhost:8765/ on the same device. The server binds to loop
 
 ## Deploy your own static copy
 
-Deploy only the six runtime assets in `app/` (index.html, app.js, auth.js, core.js, demo.js, style.css) plus `_headers` on Cloudflare Pages. Other hosts must implement equivalent response headers. Use HTTPS, owner-controlled publishing with MFA, no analytics or unrelated scripts, no optional request log exports, and verify served bytes and security headers. Do not upload tests, development servers, credentials or mail archives. The app is intentionally noindex; the portfolio case study is the discovery page. Noindex is not an access control.
+Deploy only the six runtime assets in `app/` (index.html, app.js, auth.js, core.js, demo.js, style.css) plus the self-hosted `assets/fonts/` directory (including licence files) and `_headers` on Cloudflare Pages. Other hosts must implement equivalent response headers. Use HTTPS, owner-controlled publishing with MFA, no analytics or unrelated scripts, no optional request log exports, and verify served bytes and security headers. Do not upload tests, development servers, credentials or mail archives. The app is intentionally noindex; the portfolio case study is the discovery page. Noindex is not an access control.
 
 ## Testing
 
@@ -47,7 +47,7 @@ python tests/verify_zip.py
 python test_server.py
 ```
 
-The Node suite creates synthetic ZIPs in tests/. A separate optional browser test uses Playwright (1.66.0 used in the predecessor device acceptance); install it and its Chromium browser in a trusted desktop environment and run `node tests/browser.test.cjs`. The test explicitly enables Chromium sandbox; do not bypass it. `python serve_task8.py` runs a synthetic-only browser harness at localhost:8766 with connect-src none. Stop the other server first.
+The Node suite creates synthetic ZIPs in tests/. For the visual candidate, run `node tests/browser-staged.test.cjs` from the repository root to exercise exact static assets and response headers with synthetic intercepted Microsoft requests. Verify the browser archive using `python tests/verify_zip.py tests/browser-sample.zip`. Do not commit generated ZIPs. A separate optional browser test uses Playwright (1.66.0 used in the predecessor device acceptance); install it and its Chromium browser in a trusted desktop environment and run `node tests/browser.test.cjs`. The test explicitly enables Chromium sandbox; do not bypass it. `python serve_task8.py` runs a synthetic-only browser harness at localhost:8766 with connect-src none. Stop the other server first.
 
 ## Limits and security
 

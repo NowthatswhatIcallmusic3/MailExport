@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://login.microsoftonline.com https://graph.microsoft.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src https://login.microsoftonline.com https://graph.microsoft.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>MailExport — your email, your records</title>
+<link rel="preload" href="assets/fonts/newsreader-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><small>MATTHEW KOPPEN / INDEPENDENT PROJECT</small><h1>MailExport<span>.</span></h1><p>Take your correspondence with you.</p><span class="badge" id="app-version">v0.1.6 · initial release</span></header>
+<header><small>MATTHEW KOPPEN / INDEPENDENT PROJECT</small><h1>MailExport<span>.</span></h1><p>Take your correspondence with you.</p><span class="badge" id="app-version">v0.1.7 · visual release candidate</span></header>
 <main>
 <section><h2>1. Connect your mailbox</h2>
 <p>Your emails are processed in this browser. No email is uploaded to an application server. Microsoft authorization grants read access to your whole mailbox; this tool only requests the folders and messages needed for export.</p>
