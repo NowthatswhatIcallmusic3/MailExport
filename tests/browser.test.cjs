@@ -48,13 +48,13 @@ async function startMock(page,{expires=3600, graphFailure=null, delayMime=false,
  tmp=await mkdtemp(join(tmpdir(),'mailexport-browser-'));
  server=spawn('python',['serve.py'],{stdio:'ignore'});
  for(let i=0;i<30;i++){try{await fetch(origin);break}catch{await delay(100)}}
- browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,chromiumSandbox:true});
+ browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,chromiumSandbox:!process.env.CHROMIUM_PATH, args: process.env.CHROMIUM_PATH ? ["--no-sandbox","--disable-setuid-sandbox"] : []});
  const context=await browser.newContext({acceptDownloads:true,viewport:{width:1280,height:850}});
  // Every non-loopback request is blocked except explicitly intercepted mock endpoints.
  await context.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
  const p=await context.newPage();
  await check('desktop sample, blank/invalid client, two-message ZIP download, disconnect',async()=>{
-  await p.goto(origin);assert.match(await p.locator('#app-version').textContent(),/v0.1.6/);
+  await p.goto(origin);assert.match(await p.locator('#app-version').textContent(),/v0\.1\.7/);
   await p.locator('#signin').click();assert.match(await p.locator('#client-error').textContent(),/valid application/);
   await p.locator('#client').fill('invalid');await p.locator('#signin').click();assert.match(await p.locator('#client-error').textContent(),/valid application/);
   await p.locator('#client').fill(clientId);assert.equal(await p.locator('#client-error').textContent(),'');

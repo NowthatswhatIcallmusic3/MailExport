@@ -13,7 +13,9 @@ FILES = {
     "/demo.js": ("demo.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
 }
-CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; "
+for font in sorted((ROOT / "assets/fonts").glob("*.woff2")):
+    FILES["/assets/fonts/" + font.name] = ("assets/fonts/" + font.name, "font/woff2")
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; "
        "connect-src https://login.microsoftonline.com https://graph.microsoft.com; "
        "img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; "
        "frame-ancestors 'none'")
